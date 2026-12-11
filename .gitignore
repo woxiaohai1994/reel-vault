@@ -1,0 +1,24 @@
+# Runtime data and local Python
+vault-data/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+session.key
+*.pem
+*.key
+.env
+.env.*
+.venv/
+venv/
+.launch.lock
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db
+dist/
+build/
+*.zip

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+{% if not g.user %}
+<section class="intro"><small class="eyebrow">PRODUCTION ASSET LIBRARY</small><h1>片组的正式参考库</h1><p>从一份候选，到一个所有人都能找到的可靠版本。</p></section>
+<section class="panel auth"><h2>{{ '建立首位负责人' if empty else '登录工作台' }}</h2>
+<form class="stack" method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><label>账号<input name="name" required maxlength="60" autocomplete="username" autofocus></label><label>密码<input name="password" type="password" required {% if empty %}minlength="10" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}></label><button class="primary">{{ '初始化并进入' if empty else '登录' }}</button></form>
+{% if empty %}<p class="muted">这个账号会成为你创建的项目的负责人。请在本机完成初始化，再考虑在局域网开放。</p>{% endif %}</section>
+{% else %}
+<section class="intro"><small class="eyebrow">WORKSPACES</small><h1>我的项目</h1><p>每个片组有自己的资产和成员，不默认跨项目共享。</p></section>
+<div class="grid">{% for p in projects %}<a class="tile project-tile" href="{{ url_for('workspace',pid=p.id) }}"><small class="eyebrow">{{ {'owner':'负责人','reviewer':'整理与发布','member':'制作成员'}[p.role] }}</small><h2>{{ p.name }}</h2><p>{{ p.description or '打开正式参考库' }}</p><span>进入项目 →</span></a>{% endfor %}</div>
+<section class="panel"><h2>新建项目</h2><form class="stack" action="{{ url_for('project') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><label>项目名称<input name="name" maxlength="100" required placeholder="例如：灯串安装短片"></label><label>说明<textarea name="description" rows="2" maxlength="2000" placeholder="项目目标和范围，可留空"></textarea></label><button class="primary">创建项目</button></form></section>
+<details class="panel"><summary>修改我的密码</summary><form class="stack" action="{{ url_for('password') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><label>旧密码<input name="old" type="password" required></label><label>新密码<input name="new" type="password" minlength="10" required></label><button>保存密码</button></form></details>
+{% endif %}
+{% endblock %}
