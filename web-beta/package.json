@@ -1,0 +1,1 @@
+{"name":"reel-vault-web-beta","private":true,"type":"module","scripts":{"build":"bash scripts/build.sh","test":"node scripts/validate-artifact.mjs && node scripts/smoke.mjs"}}

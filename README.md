@@ -48,3 +48,7 @@ samples 是程序生成的示意图，并非电影工程或公司文件。ZIP �
 - 原件按项目权限确认；单批 20 份、总体不超过 256 MiB，单次 ZIP 媒体不超过 512 MiB。项目规模扩大时请先做磁盘配额、备份、HTTPS 入口访问保护和性能验证。无多进程共享缓存支持。
 - 运行测试：`.venv/bin/python test_app.py`（Windows 使用相应的 venv Python）。
 - 设计参考：Higgsfield 官方制片复盘 https://higgsfield.ai/blog/inside-higgsfield-3-how-we-built-higgsfield-originals 。本应用只参考其生产经验，不复用任何现有站点代码。
+
+## 网页试用版
+
+独立的私有网页试用源码见 [web-beta](web-beta/README.md)。网站数据、账号、文件、访问配置和密钥不在此仓库。

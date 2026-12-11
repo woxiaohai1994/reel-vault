@@ -22,3 +22,7 @@ Thumbs.db
 dist/
 build/
 *.zip
+
+# Hosted trial local deployment configuration
+web-beta/.openai/
+web-beta/dist/
